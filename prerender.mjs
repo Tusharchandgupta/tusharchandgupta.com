@@ -35,11 +35,16 @@ try {
     const home = route === '/'
     const title = home ? person+' — Embedded Systems & PCB Design' : heading+' | '+person
     const intro = [...main.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(m=>text(m[1])).find(s=>s.length>45)
-    const desc = home ? "Explore Tushar Chand Gupta’s embedded systems portfolio, including KiCad PCB layouts, ESP32 energy monitoring, RFID EV charging and firmware projects." : (intro || text(main)).slice(0,160).replace(/\s+\S*$/,'') 
+    const summary = intro || text(main)
+    const description = summary.length <= 160 ? summary : summary.slice(0,157).replace(/\s+\S*$/,'')+'…'
+    const desc = home ? "Explore Tushar Chand Gupta’s embedded systems portfolio, including KiCad PCB layouts, ESP32 energy monitoring, RFID EV charging and firmware projects." : description 
     const image = origin+'/assets/images/controller.webp'
     const schema = {'@context':'https://schema.org','@type':home?'ProfilePage':'WebPage',url:u.href,name:title,description:desc}
     if(home) schema.mainEntity={'@type':'Person',name:person,url:u.href,sameAs:['https://github.com/tusharchandgupta','https://www.linkedin.com/in/tusharchandgupta'],knowsAbout:['Embedded systems','Firmware','PCB design','ESP32','STM32']}
-    const tags = '<title>'+escape(title)+'</title>\n<link rel="canonical" href="'+u.href+'">\n'+
+    const md = home ? '/index.md' : route+'.md'
+    const readable = main.replace(/<(svg|script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,'').replace(/<\/(?:p|h[1-6]|li|section|article|tr|div|button)>/gi,'\n').split('\n').map(text).filter(Boolean).join('\n\n')
+    fs.writeFileSync('dist'+md, '# '+(home?person:heading)+'\n\nSource: '+u.href+'\n\n'+readable+'\n')
+    const tags = '<link rel="alternate" type="text/markdown" href="'+origin+md+'">\n<title>'+escape(title)+'</title>\n<link rel="canonical" href="'+u.href+'">\n'+
       '<meta name="description" content="'+escape(desc)+'">\n<meta name="robots" content="index,follow,max-image-preview:large">\n'+
       Object.entries({title,description:desc,url:u.href,image}).map(([k,v])=>'<meta property="og:'+k+'" content="'+escape(v)+'">\n<meta name="twitter:'+k+'" content="'+escape(v)+'">').join('\n')+
       '\n<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>'
@@ -49,8 +54,11 @@ try {
     const file = home?'dist/index.html':'dist'+route+'.html'
     fs.mkdirSync(path.dirname(file),{recursive:true})
     fs.writeFileSync(file,page)
-    guide.push('- ['+(home?person:heading)+']('+u.href+')')
+    guide.push('- ['+(home?person:route==='/about'?'About '+person:heading)+']('+u.href+') ([Markdown]('+origin+md+'))')
     console.log('Rendered',route,title)
   }
-  fs.writeFileSync('dist/llms.txt',guide.join('\n')+'\n')
+  fs.writeFileSync('dist/llms.txt',guide.join('\n').replaceAll('²','2')+'\n')
+  fs.appendFileSync('dist/_headers','\n/llms.txt\n  Content-Type: text/plain; charset=utf-8\n/*.md\n  Content-Type: text/markdown; charset=utf-8\n  X-Robots-Tag: noindex\n/admin*\n  X-Robots-Tag: noindex\n')
+  const robots = fs.readFileSync('dist/robots.txt','utf8')
+  if(!/content-signal:/i.test(robots)) fs.writeFileSync('dist/robots.txt',robots.replace(/User-agent: \*/i,'User-agent: *\nContent-Signal: search=yes, ai-input=yes'))
 } finally { await server.close() }
