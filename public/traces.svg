@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" width="900" height="660" fill="none">
+  <defs>
+    <g id="via">
+      <circle r="4.5" fill="#0b201c" stroke="#40b395" stroke-width="1.5"/>
+      <circle r="1.5" fill="#40b395"/>
+    </g>
+    <radialGradient id="glow">
+      <stop stop-color="#33f8bc" stop-opacity=".8"/>
+      <stop offset=".36" stop-color="#12ebaa" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#0ce491" stop-opacity="0"/>
+    </radialGradient>
+    <g id="led">
+      <circle r="21" fill="url(#glow)"/>
+      <circle r="3" fill="#8affd8"/>
+    </g>
+    <g id="plus" stroke="#60a994"><path d="M-5 0H5M0-5V5"/></g>
+  </defs>
+  <g stroke="#28765f" stroke-width="1.25" stroke-linejoin="round" opacity=".68">
+    <path d="M0 124H125L234 233H395 M92 102H137L255 220H370 M204 102V143L257 196H332L373 237 M0 262H210L251 303H345"/>
+    <path d="M36 277H203L241 315H310 M150 327H189L248 386H351 M43 513H137L180 470H295L360 405 M370 411L297 484H191L111 564H0 M163 567L228 502H299L338 541H386 M318 494L358 534V669"/>
+    <path d="M287 0V73L394 180V250 M356 61V92L405 141V236 M416 210V133L510 39V0 M447 236V125L523 49V0 M460 219V133L512 81H604L644 41V0 M682 0V75L556 201V254"/>
+    <path d="M604 210L704 110H784L876 18H900 M594 236L705 125H791L868 48H900 M678 193H815L900 108 M680 206H813L849 242H900"/>
+    <path d="M576 279H716L760 323H900 M598 294H711L753 336H850 M579 309H707L754 356H900 M660 381H808L900 473 M620 395H798L890 487H900"/>
+    <path d="M572 365L624 417H789 M516 374L580 438H699L807 546H900 M525 404L571 450H694L803 559H900 M493 413L554 474H631L764 607H900 M502 438L547 483H609L679 553V660 M503 474L555 526H629 M296 660V583L243 530V500"/>
+  </g>
+  <g opacity=".72">
+    <use href="#via" x="92" y="102"/><use href="#via" x="204" y="102"/>
+    <use href="#via" x="150" y="327"/><use href="#via" x="163" y="567"/>
+    <use href="#via" x="356" y="61"/><use href="#via" x="789" y="417"/>
+    <use href="#via" x="629" y="526"/><use href="#via" x="850" y="336"/>
+  </g>
+  <g opacity=".76">
+    <use href="#led" x="205" y="204"/><use href="#led" x="356" y="92"/>
+    <use href="#led" x="791" y="125"/><use href="#led" x="699" y="438"/>
+    <use href="#led" x="191" y="484"/><use href="#led" x="716" y="279"/>
+  </g>
+  <g opacity=".6">
+    <use href="#plus" x="172" y="57"/><use href="#plus" x="734" y="57"/>
+    <use href="#plus" x="172" y="607"/><use href="#plus" x="734" y="607"/>
+  </g>
+</svg>

@@ -24,7 +24,7 @@ import {
 
 const STORAGE_KEYS = {
   ARTICLES: 'tcg_articles_v1',
-  PROJECTS: 'tcg_projects_v1',
+  PROJECTS: 'tcg_projects_v2',
   TOOLS: 'tcg_tools_v1',
   WIKI: 'tcg_wiki_v1',
   EXPERIMENTS: 'tcg_experiments_v1',
@@ -87,7 +87,11 @@ export const StorageService = {
 
   // --- PROJECTS ---
   getProjects(): Project[] {
-    return getStoredItem<Project[]>(STORAGE_KEYS.PROJECTS, INITIAL_PROJECTS);
+    // Keep the old catalog intact. Carry over admin-created projects on first use.
+    const saved = getStoredItem<Project[] | null>(STORAGE_KEYS.PROJECTS, null);
+    if (saved) return saved;
+    const custom = getStoredItem<Project[]>('tcg_projects_v1', []).filter(p => p.id.startsWith('proj-'));
+    return [...custom, ...INITIAL_PROJECTS];
   },
   getProjectBySlug(slug: string): Project | undefined {
     return this.getProjects().find(p => p.slug === slug);
@@ -226,7 +230,7 @@ export const StorageService = {
       status: 'active',
     });
     setStoredItem(STORAGE_KEYS.SUBSCRIBERS, subscribers);
-    return { success: true, message: 'Thank you for subscribing! You will receive the monthly engineering newsletter.' };
+    return { success: true, message: 'Preference saved on this device.' };
   },
 
   // --- CONTACT SUBMISSIONS ---

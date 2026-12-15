@@ -3,6 +3,8 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 
+import { ResourcesPage } from './pages/ResourcesPage';
+
 // Pages
 import { HomePage } from './pages/HomePage';
 import { VirtualLabPage } from './pages/VirtualLabPage';
@@ -28,10 +30,16 @@ import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
 
 // Scroll to top upon route change
 const ScrollToTop: React.FC = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const lastPath = React.useRef('');
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const samePage = lastPath.current === pathname;
+    lastPath.current = pathname;
+    if (samePage && pathname === '/projects') return;
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname, hash, key]);
   return null;
 };
 
@@ -57,6 +65,7 @@ export const App: React.FC = () => {
         <Routes>
           {/* Public Platform Routes */}
           <Route path="/" element={<HomePage />} />
+          <Route path="/resources" element={<ResourcesPage />} />
           <Route path="/virtual-lab" element={<VirtualLabPage />} />
           <Route path="/tools" element={<ToolsDirectoryPage />} />
           <Route path="/tools/:slug" element={<ToolDetailPage />} />

@@ -31,16 +31,9 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
     }
   }, [isOpen]);
 
-  // Global Ctrl+K / Cmd+K shortcut listener
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        if (isOpen) onClose();
-        else {
-          // Trigger open
-        }
-      }
       if (e.key === 'Escape' && isOpen) {
         onClose();
       }
@@ -85,7 +78,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
     });
 
     // Search Projects
-    StorageService.getProjects().forEach(p => {
+    StorageService.getProjects().filter(p => p.status === 'published').forEach(p => {
       if (p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.technologies.some(t => t.toLowerCase().includes(q))) {
         items.push({
           title: p.title,
@@ -160,7 +153,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
+    <div onClick={e => { if (e.target === e.currentTarget) onClose(); }} className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
         {/* Search Input Bar */}
         <div className="flex items-center px-4 py-3.5 border-b border-slate-100 gap-3">
@@ -181,9 +174,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
               <X className="w-4 h-4" />
             </button>
           )}
-          <span className="text-xs font-mono font-medium text-slate-400 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
-            ESC
-          </span>
+          <button onClick={onClose} aria-label="Close search" className="text-xs font-mono text-slate-600 bg-slate-100 p-2 rounded">ESC</button>
         </div>
 
         {/* Results List */}

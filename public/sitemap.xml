@@ -130,5 +130,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url><loc>https://tusharchandgupta.com/resources</loc></url>
+  <url><loc>https://tusharchandgupta.com/projects/custom-embedded-pcb-design</loc></url>
+  <url><loc>https://tusharchandgupta.com/projects/ai-smart-energy-management</loc></url>
+  <url><loc>https://tusharchandgupta.com/projects/unified-smart-ev-charging</loc></url>
+  <url><loc>https://tusharchandgupta.com/projects/three-phase-load-balancer</loc></url>
+  <url><loc>https://tusharchandgupta.com/projects/accident-detection</loc></url>
+  <url><loc>https://tusharchandgupta.com/projects/otp-door-lock</loc></url>
 </urlset>
 

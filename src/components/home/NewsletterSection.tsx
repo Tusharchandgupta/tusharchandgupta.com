@@ -34,7 +34,7 @@ export const NewsletterSection: React.FC = () => {
           </h2>
 
           <p className="text-sm text-slate-600 max-w-lg mx-auto mb-6 leading-relaxed">
-            Get curated monthly updates on new virtual lab experiments, PCB design tutorials, calculator utilities, and hardware industry analysis.
+            Request updates on lab experiments, PCB design tutorials, and electronics calculators.
           </p>
 
           <form onSubmit={handleSubmit} className="max-w-md mx-auto space-y-3">
@@ -58,7 +58,7 @@ export const NewsletterSection: React.FC = () => {
             </div>
 
             <p className="text-[11px] text-slate-400">
-              No spam. We respect your privacy. You can unsubscribe at any time.
+              This demo saves your preference in this browser only.
             </p>
 
             {feedback && (

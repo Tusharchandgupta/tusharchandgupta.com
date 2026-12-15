@@ -18,7 +18,7 @@ export interface Project {
   title: string;
   slug: string;
   description: string;
-  category: 'High-Speed' | 'Power Electronics' | 'Embedded & IoT' | 'Automation & AI';
+  category: 'PCB Design' | 'High-Speed' | 'Power Electronics' | 'Embedded & IoT' | 'Automation & AI';
   image: string;
   technologies: string[];
   specs: { label: string; value: string }[];

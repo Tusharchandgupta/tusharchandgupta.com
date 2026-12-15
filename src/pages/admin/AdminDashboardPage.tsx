@@ -591,6 +591,7 @@ export const AdminDashboardPage: React.FC = () => {
                         <option value="Automation & AI">Automation & AI</option>
                         <option value="Embedded & IoT">Embedded & IoT</option>
                         <option value="Power Electronics">Power Electronics</option>
+                        <option value="PCB Design">PCB Design</option>
                         <option value="High-Speed">High-Speed</option>
                       </select>
                     </div>
