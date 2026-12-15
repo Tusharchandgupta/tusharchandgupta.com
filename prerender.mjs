@@ -43,6 +43,7 @@ try {
     if(home) schema.mainEntity={'@type':'Person',name:person,url:u.href,sameAs:['https://github.com/tusharchandgupta','https://www.linkedin.com/in/tusharchandgupta'],knowsAbout:['Embedded systems','Firmware','PCB design','ESP32','STM32']}
     const md = home ? '/index.md' : route+'.md'
     const readable = main.replace(/<(svg|script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,'').replace(/<\/(?:p|h[1-6]|li|section|article|tr|div|button)>/gi,'\n').split('\n').map(text).filter(Boolean).join('\n\n')
+    fs.mkdirSync(path.dirname('dist'+md),{recursive:true})
     fs.writeFileSync('dist'+md, '# '+(home?person:heading)+'\n\nSource: '+u.href+'\n\n'+readable+'\n')
     const tags = '<link rel="alternate" type="text/markdown" href="'+origin+md+'">\n<title>'+escape(title)+'</title>\n<link rel="canonical" href="'+u.href+'">\n'+
       '<meta name="description" content="'+escape(desc)+'">\n<meta name="robots" content="index,follow,max-image-preview:large">\n'+
