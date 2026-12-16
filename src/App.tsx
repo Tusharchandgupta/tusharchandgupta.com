@@ -177,7 +177,7 @@ const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 };
 
 export const App: React.FC = () => {
-  if (window.location.hostname === "research.tusharchandgupta.com") return <Research />;
+  if (typeof window !== "undefined" && window.location.hostname === "research.tusharchandgupta.com") return <Research />;
   return (
     <Router>
       <ScrollToTop />
