@@ -1,3 +1,4 @@
+import { guides } from '../data/blogGuides';
 import {
   Article,
   Project,
@@ -62,7 +63,10 @@ function setStoredItem<T>(key: string, value: T): void {
 export const StorageService = {
   // --- ARTICLES ---
   getArticles(): Article[] {
-    return getStoredItem<Article[]>(STORAGE_KEYS.ARTICLES, INITIAL_ARTICLES);
+    const saved = getStoredItem<Article[]>(STORAGE_KEYS.ARTICLES, INITIAL_ARTICLES);
+    const known = new Set(saved.map(item => item.slug));
+    const missing = guides.filter(item => !known.has(item.slug));
+    return [...missing, ...saved];
   },
   getArticleBySlug(slug: string): Article | undefined {
     return this.getArticles().find(a => a.slug === slug);
@@ -292,4 +296,3 @@ export const StorageService = {
     setStoredItem(STORAGE_KEYS.AUDIT_LOGS, logs.slice(0, 100)); // retain last 100
   },
 };
-
