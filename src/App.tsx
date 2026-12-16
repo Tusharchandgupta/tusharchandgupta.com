@@ -43,6 +43,42 @@ const ScrollToTop: React.FC = () => {
   return null;
 };
 
+// Manual ad placement. Only mounted by the two public blog routes.
+const BlogAd: React.FC = () => {
+  const slot = React.useRef<HTMLModElement>(null);
+  useEffect(() => {
+    const element = slot.current;
+    if (!element) return;
+    const frame = requestAnimationFrame(() => {
+      if (!element.isConnected || !element.offsetWidth || element.hasAttribute('data-adsbygoogle-status')) return;
+      if (!document.getElementById('blog-adsense')) {
+        const script = document.createElement('script');
+        script.id = 'blog-adsense';
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2235295153583647';
+        script.onerror = () => script.remove();
+        document.head.appendChild(script);
+      }
+      const host = window as Window & { adsbygoogle?: object[] };
+      try {
+        (host.adsbygoogle ||= []).push({});
+      } catch {
+        // Leave the page usable if ads are blocked or unavailable.
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  return (
+    <div style={{ maxWidth: 960, margin: '0 auto', width: '94%' }}>
+      <ins ref={slot} className="adsbygoogle" style={{ display: 'block' }}
+        data-ad-client="ca-pub-2235295153583647" data-ad-slot="8630670493"
+        data-ad-format="auto" data-full-width-responsive="true" />
+    </div>
+  );
+};
+
 // Layout Wrapper
 const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { pathname } = useLocation();
@@ -51,7 +87,10 @@ const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return (
     <div className="flex flex-col min-h-screen">
       {!isAdmin && <Navbar />}
-      <main className="flex-1">{children}</main>
+      <main className="flex-1">
+        {children}
+        {/^\/blog(?:\/[^/]+)?\/?$/.test(pathname) && <BlogAd key={pathname} />}
+      </main>
       {!isAdmin && <Footer />}
     </div>
   );
@@ -95,4 +134,3 @@ export const App: React.FC = () => {
 };
 
 export default App;
-
